@@ -30,7 +30,7 @@
                 @foreach ($stores as $store)
                     <div class="bg-white rounded-xl ring-1 ring-gray-200 p-5">
                         <h4 class="font-semibold">{{ $store->name }}</h4>
-                        <p class="mt-1 text-sm text-gray-500 break-all">{{ url('/s/' . $store->slug) }}</p>
+                        <a href="{{ $store->url }}" target="_blank" rel="noopener" class="mt-1 block text-sm text-brand-700 hover:underline break-all">{{ $store->url }}</a>
                         @if ($store->whatsapp)
                             <p class="mt-3 text-xs text-gray-400">WhatsApp: {{ $store->whatsapp }}</p>
                         @endif
