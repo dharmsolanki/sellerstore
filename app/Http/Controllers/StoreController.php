@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Store;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class StoreController extends Controller
 {
@@ -41,7 +42,9 @@ class StoreController extends Controller
         $base = rtrim(Str::limit(Str::slug($data['name']), 50, ''), '-') ?: 'store';
 
         if (in_array($base, self::RESERVED, true)) {
-            $base .= '-store';
+            throw ValidationException::withMessages([
+                'name' => 'This store name is reserved. Please choose another name.',
+            ]);
         }
 
         $slug = $base;
